@@ -228,22 +228,55 @@
         }
 
         .balloon {
+            position: fixed;
+            top: 100%;
+            width: 58px;
+            height: 72px;
+            z-index: 5;
+            pointer-events: none;
+            animation: floatUp 12s linear forwards;
+        }
+        .balloon i {
+            display: block;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+            background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.85) 0 6%, var(--c) 38%, var(--d) 100%);
+            transform-origin: 50% 100%;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+        /* knot */
+        .balloon i::before {
+            content: "";
             position: absolute;
-            bottom: -100px;
-            width: 70px; 
-            height: 70px;
-            background-size: cover;
-            background-position: center;
+            left: 50%;
+            bottom: -7px;
+            margin-left: -6px;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 9px solid var(--d);
+        }
+        /* string */
+        .balloon i::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: calc(100% + 7px);
+            width: 14px;
+            height: 80px;
+            margin-left: -1px;
+            border-left: 1.5px solid rgba(255,255,255,0.55);
             border-radius: 50%;
-            opacity: 0.9;
-            z-index: 5; 
-            animation: floatUp 15s linear infinite;
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
         }
 
         @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+            from { transform: translateY(0); }
+            to { transform: translateY(calc(-100vh - 200px)); }
+        }
+        @keyframes sway {
+            from { transform: rotate(-7deg); }
+            to { transform: rotate(7deg); }
         }
 
         @keyframes bubblePop {
@@ -300,7 +333,7 @@
                     <span class="say">Cool, dope, pretty and so on ❤️</span><br>
                     <span class="say">Sending good vibes & a wink 😉</span><br>
                     <span class="say">Don't forget to blow those candles 🕯️</span><br>
-                    <span class="say"><b>Sweet 20, enjoy it to the max! 🎉</b></span><br>
+                    <span class="say"><b>Sweet 21, enjoy it to the max! 🎉</b></span><br>
                 </div>
             </div>
             
@@ -412,18 +445,21 @@
             $('body').append(star);
         }
 
+        var balloonColors = [['#ff4d6d','#a4133c'], ['#ff85c0','#c2185b'], ['#ffd166','#e09f1f'],
+                             ['#4facfe','#1b5fb8'], ['#b388ff','#6a3fc0'], ['#5ee0a0','#1f8f5f']];
+
         function createBalloon() {
-            var balloon = $('<div class="balloon"></div>');
-            var imgSource = (Math.random() > 0.5) ? 'img.jpg' : 'img2.jpg';
-            
-            var startLeft = Math.random() * (window.innerWidth - 100);
-            var duration = Math.random() * 5 + 10;
-            
+            var color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            var balloon = $('<div class="balloon"><i></i></div>');
+            var startLeft = Math.random() * (window.innerWidth - 80) + 10;
+            var duration = Math.random() * 5 + 9;
+
             balloon.css({
                 'left': startLeft + 'px',
-                'background-image': 'url(' + imgSource + ')',
                 'animation-duration': duration + 's'
             });
+            balloon[0].style.setProperty('--c', color[0]);
+            balloon[0].style.setProperty('--d', color[1]);
 
             $('body').append(balloon);
 
@@ -432,7 +468,7 @@
             }, duration * 1000);
         }
 
-        setInterval(createBalloon, 2000);
+        setInterval(createBalloon, 900);
     });
 
     (function() {
